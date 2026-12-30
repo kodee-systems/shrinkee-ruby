@@ -33,6 +33,9 @@ jobs:
         run: test -f "shrinkee-$CONFIRM.gem"
       # Trusted publishing: add this repository and workflow as a trusted publisher on rubygems.org.
       - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          # The RubyGems.org account that owns the gem. The first release of a new gem needs it.
+          owner: "258041"
       - run: gem push "shrinkee-$CONFIRM.gem"
         env:
           CONFIRM: ${{ inputs.confirm }}
