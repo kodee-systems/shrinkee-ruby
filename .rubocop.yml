@@ -1,0 +1,12 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+
+# The files are stored with LF on every system (.gitattributes).
+Layout/EndOfLine:
+  EnforcedStyle: lf
+
+# The public methods name the options they pass on.
+Style/ArgumentsForwarding:
+  UseAnonymousForwarding: false
