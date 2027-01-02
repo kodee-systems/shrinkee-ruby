@@ -16,7 +16,7 @@ Ruby 3.3 or newer.
 
 ## Quickstart
 
-1. Create a key at [shrinkee.com/dashboard/api](https://shrinkee.com/dashboard/api). The key must belong to a workspace with an active API plan (see [Pricing](#pricing)).
+1. Create a key at [shrinkee.com/dashboard/api](https://shrinkee.com/dashboard/api). 100 images a month free, no card. After that from 5 USD a month, 2.95 USD per 1,000 images ([Pricing](#pricing)).
 2. Set the environment variable `SHRINKEE_API_KEY`: `export SHRINKEE_API_KEY="..."` on macOS and Linux, `$env:SHRINKEE_API_KEY = "..."` in PowerShell.
 3. Install the package and put a `photo.jpg` in the project folder.
 
@@ -174,7 +174,7 @@ begin
   client.optimize('photo.jpg', format: 'webp')
 rescue Shrinkee::ApiError => e
   if e.status == 402
-    warn 'Check the API plan and the card: https://shrinkee.com/dashboard/billing'
+    warn 'API billing or a card is needed: https://shrinkee.com/dashboard/billing'
   else
     warn "#{e.status} #{e.code}: #{e.message} (request #{e.request_id})"
   end
@@ -248,7 +248,9 @@ Each `FileResult` has `id`, `ok`, `result` and `error`. `id` is the path, or you
 | Status | Code | Why | What to do |
 | --- | --- | --- | --- |
 | 401 | `E_AUTH_INVALID_API_KEY`, `MISSING_API_KEY` | The key is wrong, revoked, or empty | Check `SHRINKEE_API_KEY` |
-| 402 | `API_SUBSCRIPTION_REQUIRED` | The workspace has no API plan | [Start one](https://shrinkee.com/dashboard/api) |
+| 402 | `API_FREE_LIMIT_REACHED` | The 100 free images of the month are used | [Turn on API billing](https://shrinkee.com/dashboard/api), or wait for the next month |
+| 402 | `API_SUBSCRIPTION_REQUIRED` | The workspace has no API billing and no free images | [Turn it on](https://shrinkee.com/dashboard/api) |
+| 403 | `API_EMAIL_NOT_CONFIRMED` | Free images wait for the e-mail address to be confirmed | [Send the mail again](https://shrinkee.com/dashboard/api) |
 | 402 | `PAYMENT_METHOD_REQUIRED` | There is no card on file | [Add one](https://shrinkee.com/dashboard/billing) |
 | 409 | `IDEMPOTENCY_KEY_REUSED` | You already used this key for a different file or different options | Use a new key |
 | 413 | `HTTP_LIMIT_EXCEEDED` | The file or its dimensions are too large | See [Limits](#limits) |
@@ -289,7 +291,7 @@ iPhone photos of 12 or 24 megapixels fit. A 48-megapixel photo is too large and 
 
 ## Pricing
 
-From 2.95 USD per 1,000 images (graduated), and at least 5 USD per billing period. A payment card is required. Details on [shrinkee.com/pricing](https://shrinkee.com/pricing).
+100 images a month free, no card. After that from 5 USD a month, 2.95 USD per 1,000 images. Prices are graduated. A payment card is needed only for API billing. Details on [shrinkee.com/pricing](https://shrinkee.com/pricing).
 
 ## Help
 

@@ -8,7 +8,7 @@ begin
   client.optimize('photo.jpg', format: 'webp')
 rescue Shrinkee::ApiError => e
   if e.status == 402
-    warn 'Check the API plan and the card: https://shrinkee.com/dashboard/billing'
+    warn 'API billing or a card is needed: https://shrinkee.com/dashboard/billing'
   else
     warn "#{e.status} #{e.code}: #{e.message} (request #{e.request_id})"
   end
